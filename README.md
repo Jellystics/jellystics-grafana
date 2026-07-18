@@ -2,6 +2,8 @@
 
 Grafana dashboard for [Jellystics](https://github.com/Jellystics/Jellystics) — Jellyfin statistics tracker.
 
+<img width="2048" height="1222" alt="Design sans titre" src="https://github.com/user-attachments/assets/e63be0aa-c563-4e12-b6d7-eebc3457013a" />
+
 ## Prerequisites
 
 - Jellystics running and accessible
