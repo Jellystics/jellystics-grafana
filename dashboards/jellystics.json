@@ -759,7 +759,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "jellystics_live_sessions",
+          "expr": "sum by (user, client, play_method, state) (jellystics_live_sessions)",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -1091,7 +1091,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "jellystics_user_views{user=~\"$user\"}",
+          "expr": "sum by (user) (jellystics_user_views{user=~\"$user\"})",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -1104,7 +1104,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "jellystics_user_watch_seconds{user=~\"$user\"}",
+          "expr": "sum by (user) (jellystics_user_watch_seconds{user=~\"$user\"})",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -2514,7 +2514,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "jellystics_user_play_method_views{user=~\"$user\"}",
+          "expr": "sum by (user, method) (jellystics_user_play_method_views{user=~\"$user\"})",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -3729,7 +3729,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "jellystics_exporter_query_errors",
+          "expr": "sum by (section) (jellystics_exporter_query_errors)",
           "format": "table",
           "instant": true,
           "legendFormat": "",
