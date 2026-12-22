@@ -15,7 +15,7 @@
       }
     ]
   },
-  "description": "Jellyfin statistics from the Jellystics /metrics exporter. jellystics_* series are cumulative gauges derived from the database: charts over time use delta().",
+  "description": "Jellyfin statistics from the Jellystics /metrics exporter. jellystics_* series are cumulative gauges derived from the database: charts over time subtract the value one interval before.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -509,7 +509,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Views added per interval, from delta() of the cumulative gauge. A purge shows as a negative bar.",
+      "description": "Views added per interval: the cumulative gauge minus its value one interval before. A purge shows as a negative bar.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -560,7 +560,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(delta(jellystics_user_views{user=~\"$user\"}[$__interval]))",
+          "expr": "sum(jellystics_user_views{user=~\"$user\"}) - sum(jellystics_user_views{user=~\"$user\"} offset $__interval)",
           "format": "time_series",
           "instant": false,
           "legendFormat": "views",
@@ -576,7 +576,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Watch time added per interval, from delta().",
+      "description": "Watch time added per interval.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -626,7 +626,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(delta(jellystics_user_watch_seconds{user=~\"$user\"}[$__interval]))",
+          "expr": "sum(jellystics_user_watch_seconds{user=~\"$user\"}) - sum(jellystics_user_watch_seconds{user=~\"$user\"} offset $__interval)",
           "format": "time_series",
           "instant": false,
           "legendFormat": "watch time",
@@ -1393,7 +1393,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "delta() per interval.",
+      "description": "Views added per interval.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1444,7 +1444,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "delta(jellystics_library_views{library=~\"$library\"}[$__interval])",
+          "expr": "sum by (library) (jellystics_library_views{library=~\"$library\"}) - sum by (library) (jellystics_library_views{library=~\"$library\"} offset $__interval)",
           "format": "time_series",
           "instant": false,
           "legendFormat": "{{library}}",
@@ -2392,7 +2392,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Transcoded views added per interval (delta()).",
+      "description": "Transcoded views added per interval.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2443,7 +2443,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(delta(jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"}[$__interval]))",
+          "expr": "(sum(jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"}) or sum(jellystics_user_play_method_views{user=~\"$user\"}) * 0) - (sum(jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"} offset $__interval) or sum(jellystics_user_play_method_views{user=~\"$user\"} offset $__interval) * 0)",
           "format": "time_series",
           "instant": false,
           "legendFormat": "transcodes",
