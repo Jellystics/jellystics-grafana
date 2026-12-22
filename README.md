@@ -7,7 +7,7 @@ Grafana dashboard for [Jellystics](https://github.com/Jellystics/Jellystics) —
 ## Requirements
 
 - Jellystics with the `jellystics_*` metrics (the metrics v2 exporter)
-- Grafana 11 or newer, with a Prometheus datasource
+- Grafana 11.5 or newer, with a Prometheus datasource (Prometheus 2.33 or newer)
 - An API key created in Jellystics: **Settings → API Keys**
 
 ---
@@ -49,8 +49,9 @@ The exporter computes its numbers from the database and keeps the result for 30 
 
 All `jellystics_*` series are **gauges**. They are derived from the playback history (the same data and rules as the Jellystics UI), not incremented by events, so they can go **down** after a purge, a restore or a re-import.
 
-- To chart a change over time use `delta(metric[$__interval])`, never `increase()` or `rate()`: those treat a decrease as a counter reset and show a false spike.
-- `delta()` extrapolates to the window edges, so values can be fractional: panels round them for display.
+- To chart a change over time, subtract the value one interval before: `sum(metric) - sum(metric offset $__interval)`. A purge shows as a negative bar.
+- Do not use `increase()` or `rate()`: they treat a decrease as a counter reset and show a false spike. `delta(metric[$__interval])` is not exact either: it misses the change between two consecutive windows and extrapolates the rest.
+- The first value of a new series (a new user or library) is not counted by the per-user and per-library panels.
 - Top items, the heatmap and the hour / weekday charts are cumulated over the whole history and do not follow the dashboard time range (their titles say so).
 
 The v1 `jellyfin_*` metrics are still exported for now, so existing dashboards and alerts keep working. The dashboard only uses the ones that have no `jellystics_*` equivalent yet (top items, heatmap, completion, binge, inventory, `jellyfin_plays_by_hour`, `jellyfin_plays_by_day_of_week`).
@@ -125,7 +126,7 @@ Playback quality fields only exist for plays recorded since the tracking capture
 | `jellyfin_items_by_type_total{type}`, `jellyfin_unwatched_items_by_type{type}` | Library inventory |
 | `jellyfin_binge_sessions_total` | Days with >= 3 episodes of one series by one user |
 
-These are also gauges computed from the database despite the `_total` names: use `delta()` on them too.
+Most of the `_total` series are typed as counters, but all of them are recomputed from the database and can go down: treat them like gauges.
 
 ---
 
