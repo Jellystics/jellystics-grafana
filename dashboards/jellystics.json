@@ -1117,7 +1117,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (user) (jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"}) / sum by (user) (jellystics_user_play_method_views{user=~\"$user\"})",
+          "expr": "(sum by (user) (jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"}) or sum by (user) (jellystics_user_play_method_views{user=~\"$user\"}) * 0) / sum by (user) (jellystics_user_play_method_views{user=~\"$user\"})",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -2376,7 +2376,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sort_desc(sum by (user) (jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"}) / sum by (user) (jellystics_user_play_method_views{user=~\"$user\"}))",
+          "expr": "sort_desc((sum by (user) (jellystics_user_play_method_views{user=~\"$user\", method=\"Transcode\"}) or sum by (user) (jellystics_user_play_method_views{user=~\"$user\"}) * 0) / sum by (user) (jellystics_user_play_method_views{user=~\"$user\"}))",
           "format": "time_series",
           "instant": true,
           "legendFormat": "{{user}}",
