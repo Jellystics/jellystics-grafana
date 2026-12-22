@@ -2619,7 +2619,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(jellyfin_heatmap_plays, \"hour\", \"0$1\", \"hour\", \"([0-9])\"), \"day\", \"5 Fri\", \"day\", \"5\"), \"day\", \"6 Sat\", \"day\", \"6\"), \"day\", \"7 Sun\", \"day\", \"0\"), \"day\", \"1 Mon\", \"day\", \"1\"), \"day\", \"2 Tue\", \"day\", \"2\"), \"day\", \"3 Wed\", \"day\", \"3\"), \"day\", \"4 Thu\", \"day\", \"4\")",
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(jellyfin_heatmap_plays, \"hour\", \"0$1\", \"hour\", \"([0-9])\"), \"day\", \"5 Fri\", \"day\", \"5\"), \"day\", \"6 Sat\", \"day\", \"6\"), \"day\", \"7 Sun\", \"day\", \"0\"), \"day\", \"1 Mon\", \"day\", \"1\"), \"day\", \"2 Tue\", \"day\", \"2\"), \"day\", \"3 Wed\", \"day\", \"3\"), \"day\", \"4 Thu\", \"day\", \"4\") or on (hour) ((label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"01\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"02\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"03\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"04\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"05\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"06\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"07\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"08\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"09\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"10\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"11\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"12\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"13\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"14\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"15\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"16\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"17\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"18\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"19\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"20\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"21\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"22\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"23\", \"\", \"\")) and on () jellystics_exporter_collect_seconds) or on (day) ((label_replace(label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"2 Tue\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"3 Wed\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"4 Thu\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"5 Fri\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"6 Sat\", \"\", \"\"), \"hour\", \"00\", \"\", \"\") or label_replace(label_replace(vector(0), \"day\", \"7 Sun\", \"\", \"\"), \"hour\", \"00\", \"\", \"\")) and on () jellystics_exporter_collect_seconds)",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -2646,6 +2646,38 @@
                 "field": "day\\hour"
               }
             ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "day\\hour": 0,
+              "00": 1,
+              "01": 2,
+              "02": 3,
+              "03": 4,
+              "04": 5,
+              "05": 6,
+              "06": 7,
+              "07": 8,
+              "08": 9,
+              "09": 10,
+              "10": 11,
+              "11": 12,
+              "12": 13,
+              "13": 14,
+              "14": 15,
+              "15": 16,
+              "16": 17,
+              "17": 18,
+              "18": 19,
+              "19": 20,
+              "20": 21,
+              "21": 22,
+              "22": 23,
+              "23": 24
+            }
           }
         }
       ],
@@ -2702,7 +2734,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "label_replace(jellyfin_plays_by_hour, \"hour\", \"0$1\", \"hour\", \"([0-9])\")",
+          "expr": "sum by (hour) (label_replace(jellyfin_plays_by_hour, \"hour\", \"0$1\", \"hour\", \"([0-9])\") or on (hour) ((label_replace(vector(0), \"hour\", \"00\", \"\", \"\") or label_replace(vector(0), \"hour\", \"01\", \"\", \"\") or label_replace(vector(0), \"hour\", \"02\", \"\", \"\") or label_replace(vector(0), \"hour\", \"03\", \"\", \"\") or label_replace(vector(0), \"hour\", \"04\", \"\", \"\") or label_replace(vector(0), \"hour\", \"05\", \"\", \"\") or label_replace(vector(0), \"hour\", \"06\", \"\", \"\") or label_replace(vector(0), \"hour\", \"07\", \"\", \"\") or label_replace(vector(0), \"hour\", \"08\", \"\", \"\") or label_replace(vector(0), \"hour\", \"09\", \"\", \"\") or label_replace(vector(0), \"hour\", \"10\", \"\", \"\") or label_replace(vector(0), \"hour\", \"11\", \"\", \"\") or label_replace(vector(0), \"hour\", \"12\", \"\", \"\") or label_replace(vector(0), \"hour\", \"13\", \"\", \"\") or label_replace(vector(0), \"hour\", \"14\", \"\", \"\") or label_replace(vector(0), \"hour\", \"15\", \"\", \"\") or label_replace(vector(0), \"hour\", \"16\", \"\", \"\") or label_replace(vector(0), \"hour\", \"17\", \"\", \"\") or label_replace(vector(0), \"hour\", \"18\", \"\", \"\") or label_replace(vector(0), \"hour\", \"19\", \"\", \"\") or label_replace(vector(0), \"hour\", \"20\", \"\", \"\") or label_replace(vector(0), \"hour\", \"21\", \"\", \"\") or label_replace(vector(0), \"hour\", \"22\", \"\", \"\") or label_replace(vector(0), \"hour\", \"23\", \"\", \"\")) and on () jellystics_exporter_collect_seconds))",
           "format": "table",
           "instant": true,
           "legendFormat": "",
@@ -2787,7 +2819,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(jellyfin_plays_by_day_of_week, \"day\", \"4 Thu\", \"day\", \"4\"), \"day\", \"5 Fri\", \"day\", \"5\"), \"day\", \"6 Sat\", \"day\", \"6\"), \"day\", \"7 Sun\", \"day\", \"0\"), \"day\", \"1 Mon\", \"day\", \"1\"), \"day\", \"2 Tue\", \"day\", \"2\"), \"day\", \"3 Wed\", \"day\", \"3\")",
+          "expr": "sum by (day) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(jellyfin_plays_by_day_of_week, \"day\", \"4 Thu\", \"day\", \"4\"), \"day\", \"5 Fri\", \"day\", \"5\"), \"day\", \"6 Sat\", \"day\", \"6\"), \"day\", \"7 Sun\", \"day\", \"0\"), \"day\", \"1 Mon\", \"day\", \"1\"), \"day\", \"2 Tue\", \"day\", \"2\"), \"day\", \"3 Wed\", \"day\", \"3\") or on (day) ((label_replace(vector(0), \"day\", \"1 Mon\", \"\", \"\") or label_replace(vector(0), \"day\", \"2 Tue\", \"\", \"\") or label_replace(vector(0), \"day\", \"3 Wed\", \"\", \"\") or label_replace(vector(0), \"day\", \"4 Thu\", \"\", \"\") or label_replace(vector(0), \"day\", \"5 Fri\", \"\", \"\") or label_replace(vector(0), \"day\", \"6 Sat\", \"\", \"\") or label_replace(vector(0), \"day\", \"7 Sun\", \"\", \"\")) and on () jellystics_exporter_collect_seconds))",
           "format": "table",
           "instant": true,
           "legendFormat": "",
